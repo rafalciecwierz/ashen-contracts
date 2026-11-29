@@ -1031,7 +1031,9 @@ Verified locally with `docker compose up -d`: `pnpm test:e2e` from a cold start 
 
 ### WEB-14 — `@types/node` in `apps/web` behind the Node version
 
-**Status:** ⬜ TODO
+**Status:** ✅ DONE (2026-11-29)
+
+**Notes:** Took the catalog option: `@types/node` `^24.19.2` is now in the pnpm catalog (`pnpm-workspace.yaml`, next to TypeScript, Zod and Playwright), and `apps/web`, `apps/api` and `apps/e2e` reference it as `catalog:`, so the three can no longer drift apart. `apps/api` and `apps/e2e` keep the version they had; only `apps/web` moves from `^20`. The lockfile shrank because the separate Node 20 type tree is gone. Verified: `pnpm peers check` reports no issues, `pnpm typecheck` passes in every workspace, and `pnpm test` passes (shared 31, api 59, ui 18, web 97).
 
 **Problem:** Found during UI-07 (`pnpm peers check`). `apps/web` declares `@types/node` `^20`, while the repo runs Node 24 (`.nvmrc`), `apps/api` and `apps/e2e` use `^24`, and Vitest 5 wants `^22 || >=24`. Types for Node 20 can also miss APIs the web app could use on Node 24.
 
