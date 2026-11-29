@@ -3,13 +3,12 @@
 @import '../src/styles/theme.css';
 
 /*
- * Fontsource registers the variable fonts as 'Cinzel Variable' and 'Inter Variable'
- * (imported in preview.tsx), not the 'Cinzel'/'Inter' that theme.css names, so the
- * tokens are pointed at them, as apps/web's globals.css does for next/font.
+ * Fontsource registers the variable EB Garamond as 'EB Garamond Variable' (imported in
+ * preview.tsx), not the 'EB Garamond' that theme.css names, so the token is pointed at it,
+ * as apps/web's globals.css does for next/font. Metamorphous keeps its own name.
  */
 @theme inline {
-  --font-heading: 'Cinzel Variable', serif;
-  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-body: 'EB Garamond Variable', Georgia, serif;
 }
 
 /*

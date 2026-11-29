@@ -26,10 +26,10 @@ export function LoginForm() {
     <main className="min-h-screen flex items-center justify-center bg-bg px-4">
       <div className="w-full max-w-sm flex flex-col gap-4">
         <div className="text-center">
-          <h1 className="text-xl font-heading text-ink mb-1">
+          <h1 className="text-h2 font-heading text-ink mb-1">
             {registered ? t('registeredTitle') : t('unauthorizedTitle')}
           </h1>
-          <p className="text-sm text-ink-muted">
+          <p className="text-small text-ink-muted">
             {registered ? t('registeredBody') : t('unauthorizedBody')}
           </p>
         </div>
@@ -37,7 +37,7 @@ export function LoginForm() {
         <form
           action={formAction}
           onSubmit={onSubmit}
-          className="bg-surface border border-surface-raised rounded-lg p-6 flex flex-col gap-4"
+          className="bg-surface border border-surface-raised rounded-sm p-6 flex flex-col gap-4"
         >
           <input type="hidden" name="redirect" value={safeRedirect ?? ''} />
           <Input
@@ -56,7 +56,7 @@ export function LoginForm() {
             error={fieldError('password')}
           />
 
-          {error && <p className="text-sm text-error">{error}</p>}
+          {error && <p className="text-small text-error">{error}</p>}
 
           <Button type="submit" disabled={isPending}>
             {isPending ? t('submitting') : t('submit')}

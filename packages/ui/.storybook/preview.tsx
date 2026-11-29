@@ -1,7 +1,7 @@
 import type { Preview } from '@storybook/react-vite';
 // Self-hosted variable fonts, as next/font gives apps/web; preview.css points the tokens at them.
-import '@fontsource-variable/cinzel';
-import '@fontsource-variable/inter';
+import '@fontsource/metamorphous';
+import '@fontsource-variable/eb-garamond';
 import './preview.css';
 
 const preview: Preview = {

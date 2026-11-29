@@ -1,34 +1,95 @@
 /*
- * Ashen Contracts — design tokens
- * Dark, "sci-fi/dark-fantasy dashboard" palette (see docs/GAME_DESIGN.md for tone reference).
- * Each --color-* variable below becomes a Tailwind utility automatically:
- * --color-brand-600 → bg-brand-600, text-brand-600, border-brand-600, etc.
+ * Ashen Contracts — design tokens (the single source of truth, docs/DECISIONS.md #025)
+ * Values come from the chosen direction, "Reliquary" (docs/DESIGN.md, docs/design/round-3/):
+ * blackened red surfaces, bronze frames, bone text, a gold primary action, fire for energy.
  *
- * Tokens only: this file doesn't import Tailwind. Each consumer imports `tailwindcss`
- * first and this file after it (apps/web globals.css, .storybook/preview.css), so the
- * consumer decides how Tailwind is loaded and its base styles come from one place.
+ * Every variable becomes a Tailwind utility: --color-frame → bg-frame, border-frame, text-frame;
+ * --text-body → text-body; --shadow-panel → shadow-panel. Tailwind's default palette, type, radius
+ * and shadow scales are cleared (`initial`), so only these tokens exist: `bg-red-500` or `text-sm`
+ * generate nothing. A new token is added here, and a new text or shadow name also to `cn()`
+ * (src/utils/cn.ts), so tailwind-merge knows which group it belongs to.
+ *
+ * Contrast (WCAG 2.2, checked for every text/background pair the components use): see the
+ * comment next to each text colour. Spacing and breakpoints keep Tailwind's defaults.
+ *
+ * Tokens only: this file doesn't import Tailwind. Each consumer imports `tailwindcss` first and
+ * this file after it (apps/web globals.css, .storybook/preview.css), so the consumer decides how
+ * Tailwind is loaded and its base styles come from one place.
  */
 @theme {
-  /* Brand accent (purple, from the first Button) */
-  --color-brand-400: oklch(74% 0.16 293);
-  --color-brand-500: oklch(64% 0.19 293);
-  --color-brand-600: oklch(55% 0.21 293);
-  --color-brand-700: oklch(46% 0.19 293);
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
 
-  /* Background / surface (dark theme base) */
-  --color-bg: oklch(15% 0.01 280);
-  --color-surface: oklch(20% 0.015 280);
-  --color-surface-raised: oklch(25% 0.015 280);
+  /* Surfaces, darkest to lightest */
+  --color-well: #0d0505; /* sunken: inputs, item slots, the orb's socket */
+  --color-bg: #0f0707; /* the page */
+  --color-surface: #1a0d0c; /* panels */
+  --color-surface-raised: #2a1513; /* panel tops, hover */
 
   /* Text */
-  --color-ink: oklch(95% 0.005 280);
-  --color-ink-muted: oklch(70% 0.01 280);
+  --color-ink: #e9dccb; /* bone: 14.8:1 on bg, 14.1:1 on surface, 12.8:1 on surface-raised */
+  --color-ink-muted: #bba893; /* 8.7:1 on bg, 8.3:1 on surface, 7.5:1 on surface-raised */
 
-  /* Feedback (needed soon for the login/register screen error states) */
-  --color-success: oklch(65% 0.15 150);
-  --color-error: oklch(62% 0.2 25);
+  /* Metal: frames, ornaments, links */
+  --color-frame: #9c6b38; /* borders and rules (non-text, needs 3:1: 4.1:1 on surface) */
+  --color-frame-hi: #d9a45f; /* links, ornament highlights: 8.9:1 on bg, 8.5:1 on surface */
+  --color-frame-lo: #4e3018; /* inner bevels, dividers */
 
-  /* Typography */
-  --font-heading: 'Cinzel', serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  /* Primary action: gold (picked in round 3) */
+  --color-primary: #c48a35;
+  --color-primary-hi: #f0c46a; /* hover, top of the gradient */
+  --color-primary-lo: #6e4716; /* pressed, bottom edge */
+  --color-on-primary: #1d0f04; /* 6.3:1 on primary, 11.4:1 on primary-hi */
+
+  /* Energy and focus: fire is reserved for them */
+  --color-energy: #ff6a1a;
+  --color-energy-hi: #ffd27a;
+  --color-focus: #ffd27a; /* focus rings: 14.0:1 on bg */
+
+  /* Danger and errors */
+  --color-danger: #c92a22; /* borders of invalid fields, energy costs (non-text: 3.5:1 on surface) */
+  --color-danger-lo: #a3191b; /* destructive button background, with ink text (5.7:1) */
+  --color-error: #ff9a8a; /* error text: 9.7:1 on bg, 9.3:1 on surface */
+
+  /* Item rarity */
+  --color-common: #8f8579; /* 5.6:1 on well */
+  --color-rare: #e3b347; /* 10.4:1 on well */
+
+  /* Typography: both families cover Polish (latin-ext) */
+  --font-heading:
+    'Metamorphous', serif; /* titles, plaques, numbers; one weight (400) */
+  --font-body:
+    'EB Garamond', Georgia, serif; /* everything else; variable 400–800 */
+
+  /* Type scale. 16px is the floor: EB Garamond is small on its x-height, so nothing goes below it */
+  --text-small: 1rem; /* 16px: labels, captions, field errors */
+  --text-small--line-height: 1.45;
+  --text-body: 1.25rem; /* 20px: running text, buttons, inputs */
+  --text-body--line-height: 1.6;
+  --text-h3: 1.5rem; /* 24px: panel and dialog titles */
+  --text-h3--line-height: 1.3;
+  --text-h2: 1.875rem; /* 30px: page titles */
+  --text-h2--line-height: 1.25;
+  --text-h1: 2.5rem; /* 40px: the landing title, event titles */
+  --text-h1--line-height: 1.15;
+
+  /* Shape: Reliquary is square-cut; corners come from ornaments and clip-paths, not radii */
+  --radius-sm: 2px; /* inputs and menus, just off sharp */
+
+  /* Depth */
+  --shadow-panel: 0 16px 34px rgb(0 0 0 / 0.7);
+  --shadow-inset: inset 0 2px 8px #000; /* wells: inputs, slots */
+
+  /* Motion: the game screens barely move (docs/DESIGN.md); prefers-reduced-motion turns it off */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-settle: cubic-bezier(
+    0.2,
+    0.7,
+    0.2,
+    1
+  ); /* things coming to rest: the orb's liquid, menus */
 }

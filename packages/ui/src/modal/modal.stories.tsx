@@ -24,7 +24,7 @@ export const Default: Story = {
           title="Abandon this contract?"
           description="This action cannot be undone."
         >
-          <p className="text-sm text-ink-muted mb-4">
+          <p className="text-small text-ink-muted mb-4">
             Your progress on this contract will be lost. The bounty board will
             not hold it for you a second time.
           </p>
@@ -49,7 +49,7 @@ export const WithoutDescription: Story = {
       <>
         <Button onClick={() => setOpen(true)}>Open Modal</Button>
         <Modal open={open} onOpenChange={setOpen} title="A simple notice">
-          <p className="text-sm text-ink-muted">
+          <p className="text-small text-ink-muted">
             Modals without a description are valid — Radix will log a dev-only
             accessibility warning in the console, which is expected and harmless
             for this case.
@@ -74,7 +74,9 @@ export const WithCloseLabel: Story = {
           description="Tej akcji nie można cofnąć."
           closeLabel="Zamknij"
         >
-          <p className="text-sm text-ink-muted">Postęp kontraktu przepadnie.</p>
+          <p className="text-small text-ink-muted">
+            Postęp kontraktu przepadnie.
+          </p>
         </Modal>
       </>
     );

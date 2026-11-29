@@ -16,9 +16,9 @@ export function RegisterForm() {
       <form
         action={formAction}
         onSubmit={onSubmit}
-        className="w-full max-w-sm bg-surface border border-surface-raised rounded-lg p-6 flex flex-col gap-4"
+        className="w-full max-w-sm bg-surface border border-surface-raised rounded-sm p-6 flex flex-col gap-4"
       >
-        <h1 className="text-xl font-heading text-ink">{t('title')}</h1>
+        <h1 className="text-h2 font-heading text-ink">{t('title')}</h1>
 
         <Input
           label={t('emailLabel')}
@@ -43,7 +43,7 @@ export function RegisterForm() {
           error={fieldError('confirmPassword')}
         />
 
-        {error && <p className="text-sm text-error">{error}</p>}
+        {error && <p className="text-small text-error">{error}</p>}
 
         <Button type="submit" disabled={isPending}>
           {isPending ? t('submitting') : t('submit')}
