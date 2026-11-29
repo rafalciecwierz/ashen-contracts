@@ -78,7 +78,7 @@ The `frontend-design` skill lists the traits that make generated design look gen
    **Round 3, refinement** (`docs/design/round-3/`): the Forge landing leading into Reliquary, desktop and mobile, with a component sheet (`components.html`) and the styles in one file of custom properties (`reliquary.css`). Overview of all rounds: `docs/design/index.html`.
 2. **Round 2, full versions** of the chosen one or two: mobile, a component sheet (button, input, panel, energy meter, navigation item), and the whole loop: map → the forest → outcome → "Go again" / "Back to map".
 3. **Round 3, refinement** of the winner.
-4. **Then:** tokens can be written as soon as the direction is chosen (DS-03); components are extracted into Storybook from the finished desktop and mobile design (DS-04); this file becomes the style guide (DS-05).
+4. **Then:** tokens can be written as soon as the direction is chosen (DS-03, done: `packages/ui/src/styles/theme.css`); components are extracted into Storybook from the finished desktop and mobile design (DS-04); this file becomes the style guide (DS-05).
 
 Each round has an `index.html` comparing its directions. Prototype copy is English and follows the tone of `docs/GAME_DESIGN.md`.
 

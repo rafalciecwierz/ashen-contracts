@@ -52,13 +52,19 @@ export const InsideForm: Story = {
 export const ClassNameOverride: Story = {
   args: {
     variant: 'primary',
-    className: 'bg-brand-700 px-8',
+    className: 'bg-danger-lo hover:bg-danger-lo text-ink text-small px-8',
     children: 'Abandon contract',
   },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Abandon contract' });
-    await expect(button).toHaveClass('bg-brand-700', 'px-8', 'py-2');
-    await expect(button).not.toHaveClass('bg-brand-600');
+    await expect(button).toHaveClass('bg-danger-lo', 'px-8', 'py-2');
+    await expect(button).not.toHaveClass('bg-primary');
+    // the project's text sizes are configured in cn(), so a size and a colour both survive
+    await expect(button).toHaveClass('text-ink', 'text-small');
+    await expect(button).not.toHaveClass('text-on-primary');
     await expect(button).not.toHaveClass('px-5');
+    // the hover colour is overridden too: bone text on the default gold hover fails contrast,
+    // and CI's axe check sees the hover state when the real pointer rests on the button
+    await expect(button).not.toHaveClass('hover:bg-primary-hi');
   },
 };

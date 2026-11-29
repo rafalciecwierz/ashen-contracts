@@ -8,9 +8,9 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles = {
-  primary: 'bg-brand-600 hover:bg-brand-700 text-ink border-transparent',
+  primary: 'bg-primary hover:bg-primary-hi text-on-primary border-transparent',
   secondary:
-    'bg-transparent hover:bg-surface-raised text-brand-400 border-brand-500',
+    'bg-transparent hover:bg-surface-raised text-frame-hi border-frame',
 };
 
 export function Button({
@@ -24,7 +24,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'px-5 py-2 rounded font-semibold font-body border cursor-pointer transition-colors',
+        'px-5 py-2 rounded-sm font-semibold font-body border cursor-pointer transition-colors',
         variantStyles[variant],
         className,
       )}

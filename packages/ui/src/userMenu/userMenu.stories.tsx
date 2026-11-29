@@ -64,7 +64,7 @@ export const InsideNavbar: Story = {
   render: () => (
     <Navbar
       left={
-        <span className="font-heading text-lg text-ink">Ashen Contracts</span>
+        <span className="font-heading text-h3 text-ink">Ashen Contracts</span>
       }
       right={
         <UserMenu

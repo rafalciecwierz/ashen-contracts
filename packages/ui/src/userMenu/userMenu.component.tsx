@@ -33,7 +33,7 @@ export function UserMenu({
       <DropdownMenu.Trigger asChild>
         <button
           type="button"
-          className="cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          className="cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
         >
           <Avatar name={name} src={avatarSrc} />
         </button>
@@ -43,12 +43,12 @@ export function UserMenu({
         <DropdownMenu.Content
           align="end"
           sideOffset={8}
-          className="z-50 min-w-48 rounded-lg border border-surface-raised bg-surface p-1 font-body text-ink shadow-xl"
+          className="z-50 min-w-48 rounded-sm border border-surface-raised bg-surface p-1 font-body text-ink shadow-panel"
         >
           <DropdownMenu.Label className="px-3 py-2">
-            <div className="text-sm font-semibold text-ink">{name}</div>
+            <div className="text-small font-semibold text-ink">{name}</div>
             {description && (
-              <div className="text-xs text-ink-muted">{description}</div>
+              <div className="text-small text-ink-muted">{description}</div>
             )}
           </DropdownMenu.Label>
 
@@ -59,7 +59,7 @@ export function UserMenu({
               key={item.id}
               onSelect={item.onSelect}
               disabled={item.disabled}
-              className="cursor-pointer rounded px-3 py-2 text-sm outline-none data-highlighted:bg-surface-raised data-disabled:cursor-not-allowed data-disabled:text-ink-muted"
+              className="cursor-pointer rounded-sm px-3 py-2 text-small outline-none data-highlighted:bg-surface-raised data-disabled:cursor-not-allowed data-disabled:text-ink-muted"
             >
               {item.label}
             </DropdownMenu.Item>

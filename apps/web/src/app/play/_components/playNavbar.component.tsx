@@ -33,14 +33,14 @@ export function PlayNavbar({ email }: PlayNavbarProps) {
   return (
     <Navbar
       left={
-        <Link href={AppPaths.play} className="font-heading text-lg text-ink">
+        <Link href={AppPaths.play} className="font-heading text-h3 text-ink">
           Ashen Contracts
         </Link>
       }
       right={
         <>
           {logoutFailed && (
-            <p role="alert" className="text-sm text-error">
+            <p role="alert" className="text-small text-error">
               {t('logoutFailed')}
             </p>
           )}

@@ -3,11 +3,11 @@
 @source "../../../../packages/ui/src/**/*.{ts,tsx}";
 
 /*
- * The font tokens in theme.css name the families ('Cinzel', 'Inter'). This app
+ * The font tokens in theme.css name the families ('Metamorphous', 'EB Garamond'). This app
  * loads them through next/font (layout.tsx), which registers them under
  * generated names exposed as CSS variables, so the tokens are pointed at those.
  */
 @theme inline {
-  --font-heading: var(--font-cinzel), serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-metamorphous), serif;
+  --font-body: var(--font-eb-garamond), Georgia, serif;
 }
