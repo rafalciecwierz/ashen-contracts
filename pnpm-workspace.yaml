@@ -12,6 +12,8 @@ catalog:
   # build (`playwright install` again), so bump it on purpose
   '@playwright/test': ~1.63.0
   playwright: ~1.63.0
+  # One Node type package, matching the Node version in .nvmrc (and engines in the root package.json)
+  '@types/node': ^24.19.2
 
 allowBuilds:
   '@nestjs/core': true
