@@ -10,7 +10,7 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: ['small', 'body', 'h3', 'h2', 'h1'],
-      shadow: ['panel', 'inset'],
+      shadow: ['panel', 'inset', 'frame', 'bar'],
     },
   },
 });

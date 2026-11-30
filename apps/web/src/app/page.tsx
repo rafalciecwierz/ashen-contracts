@@ -1,29 +1,36 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
+import { Button } from '@ashen-contracts/ui';
 import { AppPaths } from '@/routes/routes';
+import { Embers } from './_components/embers.component';
+import logo from '../../public/brand/logo-start.jpg';
 
 export default async function Home() {
   const t = await getTranslations('home');
 
   return (
-    <main className="flex flex-1 items-center justify-center px-4 py-16">
-      <div className="w-full max-w-md flex flex-col items-center gap-6 text-center">
-        <h1 className="text-h1 font-heading">{t('title')}</h1>
-        <p className="text-ink-muted">{t('tagline')}</p>
-        <div className="flex gap-3">
-          <Link
-            href={AppPaths.register}
-            className="px-5 py-2 rounded-sm font-semibold border border-transparent bg-primary text-on-primary hover:bg-primary-hi transition-colors"
-          >
-            {t('start')}
-          </Link>
-          <Link
-            href={AppPaths.login}
-            className="px-5 py-2 rounded-sm font-semibold border border-frame text-frame-hi hover:bg-surface-raised transition-colors"
-          >
-            {t('login')}
-          </Link>
-        </div>
+    <main className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 pt-10 pb-14">
+      <Embers />
+      <h1 className="relative w-full max-w-[1100px]">
+        <Image
+          src={logo}
+          alt={t('title')}
+          priority
+          sizes="(max-width: 1100px) 100vw, 1100px"
+          className="h-auto w-full mask-[radial-gradient(closest-side,#000_55%,transparent_100%)] motion-safe:animate-breathe"
+        />
+      </h1>
+      <p className="relative -mt-2.5 max-w-[34em] text-center text-body text-ink italic [text-shadow:0_2px_6px_#000]">
+        {t('tagline')}
+      </p>
+      <div className="relative mt-8 flex flex-wrap justify-center gap-4">
+        <Button asChild>
+          <Link href={AppPaths.register}>{t('start')}</Link>
+        </Button>
+        <Button asChild variant="secondary">
+          <Link href={AppPaths.login}>{t('login')}</Link>
+        </Button>
       </div>
     </main>
   );

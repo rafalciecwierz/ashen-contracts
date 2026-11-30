@@ -9,8 +9,8 @@ export interface AvatarProps {
 }
 
 const sizeStyles = {
-  sm: 'h-8 w-8 text-small',
-  md: 'h-10 w-10 text-body',
+  sm: 'size-8 text-small',
+  md: 'size-10 text-body',
 };
 
 export function Avatar({ name, src, size = 'md' }: AvatarProps) {
@@ -21,7 +21,7 @@ export function Avatar({ name, src, size = 'md' }: AvatarProps) {
       role="img"
       aria-label={name}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary font-body font-semibold text-on-primary',
+        'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-raised font-heading text-frame-hi ring-2 ring-frame ring-offset-2 ring-offset-bg',
         sizeStyles[size],
       )}
     >

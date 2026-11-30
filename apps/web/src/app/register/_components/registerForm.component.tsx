@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Input, Button } from '@ashen-contracts/ui';
+import { Input, Button, Panel } from '@ashen-contracts/ui';
 import { register } from '../register.actions';
 import { registerForm } from '../register.schema';
 import { useFormAction } from '@/forms/useFormAction';
@@ -12,43 +12,46 @@ export function RegisterForm() {
     useFormAction(register, registerForm);
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-bg px-4">
-      <form
-        action={formAction}
-        onSubmit={onSubmit}
-        className="w-full max-w-sm bg-surface border border-surface-raised rounded-sm p-6 flex flex-col gap-4"
-      >
-        <h1 className="text-h2 font-heading text-ink">{t('title')}</h1>
+    <main className="flex flex-1 items-center justify-center px-4 py-12">
+      <Panel ornate className="w-full max-w-md p-8">
+        <h1 className="mb-6 text-center font-heading text-h2 text-ink">
+          {t('title')}
+        </h1>
+        <form
+          action={formAction}
+          onSubmit={onSubmit}
+          className="flex flex-col gap-5"
+        >
+          <Input
+            label={t('emailLabel')}
+            name="email"
+            type="email"
+            autoComplete="email"
+            defaultValue={values.email}
+            error={fieldError('email')}
+          />
+          <Input
+            label={t('passwordLabel')}
+            name="password"
+            type="password"
+            autoComplete="new-password"
+            error={fieldError('password')}
+          />
+          <Input
+            label={t('confirmPasswordLabel')}
+            name="confirmPassword"
+            type="password"
+            autoComplete="new-password"
+            error={fieldError('confirmPassword')}
+          />
 
-        <Input
-          label={t('emailLabel')}
-          name="email"
-          type="email"
-          autoComplete="email"
-          defaultValue={values.email}
-          error={fieldError('email')}
-        />
-        <Input
-          label={t('passwordLabel')}
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          error={fieldError('password')}
-        />
-        <Input
-          label={t('confirmPasswordLabel')}
-          name="confirmPassword"
-          type="password"
-          autoComplete="new-password"
-          error={fieldError('confirmPassword')}
-        />
+          {error && <p className="text-small text-error">{error}</p>}
 
-        {error && <p className="text-small text-error">{error}</p>}
-
-        <Button type="submit" disabled={isPending}>
-          {isPending ? t('submitting') : t('submit')}
-        </Button>
-      </form>
+          <Button type="submit" disabled={isPending} className="mt-2">
+            {isPending ? t('submitting') : t('submit')}
+          </Button>
+        </form>
+      </Panel>
     </main>
   );
 }

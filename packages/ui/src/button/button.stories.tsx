@@ -31,6 +31,25 @@ export const Secondary: Story = {
   },
 };
 
+export const Disabled: Story = {
+  args: { variant: 'primary', children: 'Go again', disabled: true },
+};
+
+export const AsLink: Story = {
+  args: {
+    variant: 'primary',
+    asChild: true,
+    children: <a href="#register">Start your adventure</a>,
+  },
+  play: async ({ canvas }) => {
+    // asChild keeps link semantics: a navigation is announced and behaves as a link
+    const link = canvas.getByRole('link', { name: 'Start your adventure' });
+    await expect(link).toHaveAttribute('href', '#register');
+    await expect(link).not.toHaveAttribute('type');
+    await expect(canvas.queryByRole('button')).toBeNull();
+  },
+};
+
 const onSubmit = fn((event: SubmitEvent) => event.preventDefault());
 
 export const InsideForm: Story = {
@@ -52,19 +71,24 @@ export const InsideForm: Story = {
 export const ClassNameOverride: Story = {
   args: {
     variant: 'primary',
-    className: 'bg-danger-lo hover:bg-danger-lo text-ink text-small px-8',
+    // a destructive button: the fill lives on ::after and the border on ::before
+    className:
+      'text-ink text-small px-10 before:bg-danger after:from-danger-lo after:to-danger-lo',
     children: 'Abandon contract',
   },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Abandon contract' });
-    await expect(button).toHaveClass('bg-danger-lo', 'px-8', 'py-2');
-    await expect(button).not.toHaveClass('bg-primary');
+    // the caller's classes replace the variant's, pseudo-element variants included
+    await expect(button).toHaveClass(
+      'after:from-danger-lo',
+      'before:bg-danger',
+    );
+    await expect(button).not.toHaveClass('after:from-primary-hi');
+    await expect(button).not.toHaveClass('before:bg-primary-hi');
+    await expect(button).toHaveClass('px-10', 'min-h-12');
+    await expect(button).not.toHaveClass('px-8');
     // the project's text sizes are configured in cn(), so a size and a colour both survive
     await expect(button).toHaveClass('text-ink', 'text-small');
     await expect(button).not.toHaveClass('text-on-primary');
-    await expect(button).not.toHaveClass('px-5');
-    // the hover colour is overridden too: bone text on the default gold hover fails contrast,
-    // and CI's axe check sees the hover state when the real pointer rests on the button
-    await expect(button).not.toHaveClass('hover:bg-primary-hi');
   },
 };

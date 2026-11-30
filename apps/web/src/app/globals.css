@@ -11,3 +11,52 @@
   --font-heading: var(--font-metamorphous), serif;
   --font-body: var(--font-eb-garamond), Georgia, serif;
 }
+
+/*
+ * `background-attachment: fixed`, so the glow stays at the top of the viewport on long pages.
+ */
+@layer base {
+  body {
+    background-image: radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      color-mix(in oklab, var(--color-danger-lo) 28%, var(--color-bg)),
+      var(--color-bg) 65%
+    );
+    background-attachment: fixed;
+  }
+}
+
+/*
+ * Landing-page motion (the brief allows continuous motion there, not in the game).
+ * Every animation is applied with `motion-safe:`, so prefers-reduced-motion stops it.
+ */
+@theme {
+  --animate-rise: rise linear infinite;
+  --animate-breathe: breathe 6s ease-in-out infinite;
+  --animate-drift: drift 14s ease-in-out infinite alternate;
+
+  @keyframes rise {
+    0% {
+      transform: translate(0, 0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(var(--dx), -105vh);
+      opacity: 0;
+    }
+  }
+  @keyframes breathe {
+    50% {
+      filter: brightness(1.12) saturate(1.1);
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: translateX(40px) scaleY(1.15);
+      opacity: 0.7;
+    }
+  }
+}
