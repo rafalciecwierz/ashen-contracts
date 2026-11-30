@@ -33,7 +33,7 @@ export function UserMenu({
       <DropdownMenu.Trigger asChild>
         <button
           type="button"
-          className="cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          className="cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
         >
           <Avatar name={name} src={avatarSrc} />
         </button>
@@ -43,23 +43,23 @@ export function UserMenu({
         <DropdownMenu.Content
           align="end"
           sideOffset={8}
-          className="z-50 min-w-48 rounded-sm border border-surface-raised bg-surface p-1 font-body text-ink shadow-panel"
+          className="z-50 min-w-56 border border-frame bg-surface p-1 font-body text-ink shadow-panel"
         >
           <DropdownMenu.Label className="px-3 py-2">
-            <div className="text-small font-semibold text-ink">{name}</div>
+            <div className="font-heading text-body text-ink">{name}</div>
             {description && (
               <div className="text-small text-ink-muted">{description}</div>
             )}
           </DropdownMenu.Label>
 
-          <DropdownMenu.Separator className="my-1 h-px bg-surface-raised" />
+          <DropdownMenu.Separator className="my-1 h-px bg-frame-lo" />
 
           {items.map((item) => (
             <DropdownMenu.Item
               key={item.id}
               onSelect={item.onSelect}
               disabled={item.disabled}
-              className="cursor-pointer rounded-sm px-3 py-2 text-small outline-none data-highlighted:bg-surface-raised data-disabled:cursor-not-allowed data-disabled:text-ink-muted"
+              className="cursor-pointer px-3 py-2 text-body outline-none data-highlighted:bg-surface-raised data-highlighted:shadow-[inset_2px_0_0_var(--color-focus)] data-disabled:cursor-not-allowed data-disabled:text-ink-muted"
             >
               {item.label}
             </DropdownMenu.Item>

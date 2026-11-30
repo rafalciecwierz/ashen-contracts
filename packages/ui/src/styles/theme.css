@@ -12,7 +12,7 @@
  * Contrast (WCAG 2.2, checked for every text/background pair the components use): see the
  * comment next to each text colour. Spacing and breakpoints keep Tailwind's defaults.
  *
- * Tokens only: this file doesn't import Tailwind. Each consumer imports `tailwindcss` first and
+ * Tokens and shape utilities only: this file doesn't import Tailwind. Each consumer imports `tailwindcss` first and
  * this file after it (apps/web globals.css, .storybook/preview.css), so the consumer decides how
  * Tailwind is loaded and its base styles come from one place.
  */
@@ -82,6 +82,13 @@
   /* Depth */
   --shadow-panel: 0 16px 34px rgb(0 0 0 / 0.7);
   --shadow-inset: inset 0 2px 8px #000; /* wells: inputs, slots */
+  /* framed panels: a black and a dark bronze bevel inside the border, then the drop shadow */
+  --shadow-frame:
+    inset 0 0 0 3px #000, inset 0 0 0 4px var(--color-frame-lo),
+    inset 0 0 40px rgb(0 0 0 / 0.6), 0 16px 34px rgb(0 0 0 / 0.7);
+  /* the top bar: a black and a bronze rule under its border */
+  --shadow-bar:
+    0 1px 0 #000, 0 2px 0 var(--color-frame-lo), 0 8px 18px rgb(0 0 0 / 0.6);
 
   /* Motion: the game screens barely move (docs/DESIGN.md); prefers-reduced-motion turns it off */
   --default-transition-duration: 150ms;
@@ -92,4 +99,32 @@
     0.2,
     1
   ); /* things coming to rest: the orb's liquid, menus */
+}
+
+/*
+ * Shapes. Reliquary cuts its controls instead of rounding them. A clip-path also clips
+ * the element's outline and border, so components put the shape on ::before (the border
+ * colour) and ::after (the fill, 1px inside), and keep the element itself unclipped for
+ * the focus outline (see Button).
+ */
+@utility clip-notch {
+  /* buttons: both ends cut to a point */
+  clip-path: polygon(
+    16px 0,
+    calc(100% - 16px) 0,
+    100% 50%,
+    calc(100% - 16px) 100%,
+    16px 100%,
+    0 50%
+  );
+}
+@utility clip-plaque {
+  /* navigation plaques: the right end cut to a point */
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 50%,
+    calc(100% - 14px) 100%,
+    0 100%
+  );
 }

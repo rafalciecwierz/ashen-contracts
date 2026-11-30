@@ -2,7 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Input, Button } from '@ashen-contracts/ui';
+import { Input, Button, Panel } from '@ashen-contracts/ui';
 import { loginForm } from '../login.schema';
 import { login } from '../login.actions';
 import { useFormAction } from '@/forms/useFormAction';
@@ -23,13 +23,13 @@ export function LoginForm() {
     useFormAction(login, loginForm);
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-bg px-4">
-      <div className="w-full max-w-sm flex flex-col gap-4">
-        <div className="text-center">
-          <h1 className="text-h2 font-heading text-ink mb-1">
+    <main className="flex flex-1 items-center justify-center px-4 py-12">
+      <Panel ornate className="w-full max-w-md p-8">
+        <div className="mb-6 text-center">
+          <h1 className="mb-2 font-heading text-h2 text-ink">
             {registered ? t('registeredTitle') : t('unauthorizedTitle')}
           </h1>
-          <p className="text-small text-ink-muted">
+          <p className="text-ink-muted">
             {registered ? t('registeredBody') : t('unauthorizedBody')}
           </p>
         </div>
@@ -37,7 +37,7 @@ export function LoginForm() {
         <form
           action={formAction}
           onSubmit={onSubmit}
-          className="bg-surface border border-surface-raised rounded-sm p-6 flex flex-col gap-4"
+          className="flex flex-col gap-5"
         >
           <input type="hidden" name="redirect" value={safeRedirect ?? ''} />
           <Input
@@ -58,11 +58,11 @@ export function LoginForm() {
 
           {error && <p className="text-small text-error">{error}</p>}
 
-          <Button type="submit" disabled={isPending}>
+          <Button type="submit" disabled={isPending} className="mt-2">
             {isPending ? t('submitting') : t('submit')}
           </Button>
         </form>
-      </div>
+      </Panel>
     </main>
   );
 }

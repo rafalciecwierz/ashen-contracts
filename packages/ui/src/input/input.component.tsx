@@ -12,11 +12,11 @@ export function Input({ label, error, id, className, ...rest }: InputProps) {
   const errorId = `${inputId}-error`;
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1.5">
       {label && (
         <label
           htmlFor={inputId}
-          className="text-small font-body text-ink-muted"
+          className="font-heading text-small text-ink-muted"
         >
           {label}
         </label>
@@ -26,8 +26,9 @@ export function Input({ label, error, id, className, ...rest }: InputProps) {
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
         className={cn(
-          'px-3 py-2 rounded-sm bg-surface border font-body text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-focus transition-colors',
-          error ? 'border-danger' : 'border-surface-raised focus:border-focus',
+          'min-h-12 border bg-well px-4 font-body text-body text-ink shadow-inset transition-colors placeholder:text-ink-muted motion-reduce:transition-none',
+          'focus:border-focus focus:ring-2 focus:ring-focus/35 focus:outline-none',
+          error ? 'border-danger' : 'border-frame-lo hover:border-frame',
           className,
         )}
         {...rest}
