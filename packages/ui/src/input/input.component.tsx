@@ -27,8 +27,11 @@ export function Input({ label, error, id, className, ...rest }: InputProps) {
         aria-describedby={error ? errorId : undefined}
         className={cn(
           'min-h-12 border bg-well px-4 font-body text-body text-ink shadow-inset transition-colors placeholder:text-ink-muted motion-reduce:transition-none',
-          'focus:border-focus focus:ring-2 focus:ring-focus/35 focus:outline-none',
-          error ? 'border-danger' : 'border-frame-lo hover:border-frame',
+          'focus:ring-2 focus:ring-focus/35 focus:outline-none',
+          // an invalid field keeps its red border while focused, so the error stays visible
+          error
+            ? 'border-danger'
+            : 'border-frame-lo hover:border-frame focus:border-focus',
           className,
         )}
         {...rest}
