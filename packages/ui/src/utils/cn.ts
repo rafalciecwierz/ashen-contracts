@@ -3,7 +3,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
 
 /**
  * tailwind-merge only knows Tailwind's default scales, and reads an unknown `text-*` as a colour,
- * so `text-small text-ink` would lose the size. These are the type and shadow names from
+ * so `text-small text-ink` would lose the size. These are the type, shadow and text-shadow names from
  * theme.css; add a new one here when you add it there.
  */
 const twMerge = extendTailwindMerge({
@@ -11,6 +11,7 @@ const twMerge = extendTailwindMerge({
     theme: {
       text: ['small', 'body', 'h3', 'h2', 'h1'],
       shadow: ['panel', 'inset', 'frame', 'bar'],
+      'text-shadow': ['halo'],
     },
   },
 });

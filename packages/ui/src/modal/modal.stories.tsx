@@ -89,7 +89,11 @@ export const WithCloseLabel: Story = {
     await expect(
       screen.queryByRole('button', { name: 'Close' }),
     ).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Zamknij' }));
+    const close = screen.getByRole('button', { name: 'Zamknij' });
+    // a touch target of at least 44 px (docs/DESIGN.md "Non-negotiable floor")
+    const { width, height } = close.getBoundingClientRect();
+    await expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
+    await userEvent.click(close);
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
   },
 };

@@ -10,7 +10,7 @@ export interface AvatarProps {
 
 const sizeStyles = {
   sm: 'size-8 text-small',
-  md: 'size-10 text-body',
+  md: 'size-11 text-body',
 };
 
 export function Avatar({ name, src, size = 'md' }: AvatarProps) {

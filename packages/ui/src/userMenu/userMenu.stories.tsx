@@ -46,7 +46,11 @@ export const WithDisabledItem: Story = {
   },
   play: async ({ canvas }) => {
     onSelectLogout.mockClear();
-    await userEvent.click(canvas.getByRole('button'));
+    const trigger = canvas.getByRole('button');
+    // a touch target of at least 44 px (docs/DESIGN.md "Non-negotiable floor")
+    const { width, height } = trigger.getBoundingClientRect();
+    await expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
+    await userEvent.click(trigger);
 
     // The menu renders in a portal, outside the story's canvas.
     const logout = await screen.findByRole('menuitem', { name: 'Log out' });
