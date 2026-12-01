@@ -42,9 +42,9 @@ export function Modal({
           <Dialog.Close asChild>
             <button
               aria-label={closeLabel}
-              className="absolute top-3 right-3 grid size-9 cursor-pointer place-items-center text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"
+              className="absolute top-2 right-2 grid size-11 cursor-pointer place-items-center text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"
             >
-              <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4">
+              <svg viewBox="0 0 16 16" aria-hidden="true" className="size-6">
                 <path
                   d="M3 3l10 10M13 3L3 13"
                   stroke="currentColor"
