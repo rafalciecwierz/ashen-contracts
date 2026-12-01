@@ -50,7 +50,7 @@ The violet in `logo-game.svg` is not a brand colour: it came from the template's
 ### Motion
 
 - **Landing page:** continuous ambient motion is fine (embers, smoke, flicker).
-- **Game screens:** none, or barely perceptible. Motion answers the player's actions (an outcome appearing, the energy meter filling), not the passing of time.
+- **Game screens:** none, or barely perceptible. Motion answers the player's actions (an outcome appearing, the energy meter filling), not the passing of time. One exception: a low wave rolls across the energy orb's surface (two layers, 12 s and 19 s a loop), because the orb is living fire and a still liquid reads as a static image. It stops when the player prefers reduced motion, and the small orb in the mobile top bar doesn't move.
 
 ### Mobile
 

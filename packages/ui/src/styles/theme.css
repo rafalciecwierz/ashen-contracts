@@ -47,6 +47,7 @@
   /* Energy and focus: fire is reserved for them */
   --color-energy: #ff6a1a;
   --color-energy-hi: #ffd27a;
+  --color-energy-lo: #a62a08; /* the bottom of the orb's liquid */
   --color-focus: #ffd27a; /* focus rings: 14.0:1 on bg */
 
   /* Danger and errors */
@@ -86,6 +87,8 @@
   --shadow-frame:
     inset 0 0 0 3px #000, inset 0 0 0 4px var(--color-frame-lo),
     inset 0 0 40px rgb(0 0 0 / 0.6), 0 16px 34px rgb(0 0 0 / 0.7);
+  /* numbers over the orb's fire: a black halo keeps them readable on any fill level */
+  --text-shadow-halo: 0 0 2px #000, 0 0 4px #000, 0 2px 6px #000;
   /* the top bar: a black and a bronze rule under its border */
   --shadow-bar:
     0 1px 0 #000, 0 2px 0 var(--color-frame-lo), 0 8px 18px rgb(0 0 0 / 0.6);
@@ -99,6 +102,14 @@
     0.2,
     1
   ); /* things coming to rest: the orb's liquid, menus */
+
+  /* the orb's surface rolling: the one ambient motion on game screens (docs/DESIGN.md) */
+  --animate-wave: wave 12s linear infinite;
+  @keyframes wave {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 /*
