@@ -2,7 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Input, Button, Panel } from '@ashen-contracts/ui';
+import { Input, Button, Panel, Typography } from '@ashen-contracts/ui';
 import { loginForm } from '../login.schema';
 import { login } from '../login.actions';
 import { useFormAction } from '@/forms/useFormAction';
@@ -26,12 +26,12 @@ export function LoginForm() {
     <main className="flex flex-1 items-center justify-center px-4 py-12">
       <Panel ornate className="w-full max-w-md p-8">
         <div className="mb-6 text-center">
-          <h1 className="mb-2 font-heading text-h2 text-ink">
+          <Typography variant="h2" as="h1" className="mb-2">
             {registered ? t('registeredTitle') : t('unauthorizedTitle')}
-          </h1>
-          <p className="text-ink-muted">
+          </Typography>
+          <Typography tone="muted">
             {registered ? t('registeredBody') : t('unauthorizedBody')}
-          </p>
+          </Typography>
         </div>
 
         <form
@@ -56,7 +56,11 @@ export function LoginForm() {
             error={fieldError('password')}
           />
 
-          {error && <p className="text-small text-error">{error}</p>}
+          {error && (
+            <Typography variant="small" tone="error">
+              {error}
+            </Typography>
+          )}
 
           <Button type="submit" disabled={isPending} className="mt-2">
             {isPending ? t('submitting') : t('submit')}

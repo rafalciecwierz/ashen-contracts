@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { unstable_rethrow } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Navbar, UserMenu } from '@ashen-contracts/ui';
+import { Navbar, Typography, UserMenu } from '@ashen-contracts/ui';
 import { AppPaths } from '@/routes/routes';
 import { logout } from '../play.actions';
 
@@ -40,9 +40,9 @@ export function PlayNavbar({ email }: PlayNavbarProps) {
       right={
         <>
           {logoutFailed && (
-            <p role="alert" className="text-small text-error">
+            <Typography role="alert" variant="small" tone="error">
               {t('logoutFailed')}
-            </p>
+            </Typography>
           )}
           <UserMenu
             name={t('unnamedHero')}
