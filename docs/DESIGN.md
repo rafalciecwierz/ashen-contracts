@@ -131,17 +131,18 @@ Style only with tokens: Tailwind's default palette, type sizes, radii and shadow
 
 Reuse before building. What exists, and when to use it:
 
-| Component                      | Use for                                                                                                                                      |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`                       | `primary` for the one main action of a view, `secondary` for the rest; `asChild` around a `<Link>` for a navigation that looks like a button |
-| `Panel`                        | any boxed view; `ornate` (corner spikes) for the one main panel of a screen only                                                             |
-| `Modal`                        | a dialog that blocks the screen until answered                                                                                               |
-| `Input`                        | a text field with its label and error                                                                                                        |
-| `Choice`                       | a card around a radio (one pick: an origin) or a checkbox (several: traits), inside a `fieldset` with a `legend`                             |
-| `Orb`                          | energy: `lg` in the left column, `sm` in the mobile top bar                                                                                  |
-| `Meter`                        | any other value in a range (experience)                                                                                                      |
-| `NavItem`                      | a navigation plaque; `current` for the page shown, `locked` with a `hint` for what isn't available yet                                       |
-| `Navbar`, `Avatar`, `UserMenu` | the top bar, the player's medallion, and the account menu behind it                                                                          |
+| Component                      | Use for                                                                                                                                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`                       | `primary` for the one main action of a view, `secondary` for the rest; `asChild` around a `<Link>` for a navigation that looks like a button                                                                  |
+| `Panel`                        | any boxed view; `ornate` (corner spikes) for the one main panel of a screen only                                                                                                                              |
+| `Typography`                   | every heading and paragraph: `variant` (`h1`, `h2`, `h3`, `body`, `small`, `caption`) is the look, `as` the element when the outline needs another heading level, `tone` (`ink`, `muted`, `error`) the colour |
+| `Modal`                        | a dialog that blocks the screen until answered                                                                                                                                                                |
+| `Input`                        | a text field with its label and error                                                                                                                                                                         |
+| `Choice`                       | a card around a radio (one pick: an origin) or a checkbox (several: traits), inside a `fieldset` with a `legend`                                                                                              |
+| `Orb`                          | energy: `lg` in the left column, `sm` in the mobile top bar                                                                                                                                                   |
+| `Meter`                        | any other value in a range (experience)                                                                                                                                                                       |
+| `NavItem`                      | a navigation plaque; `current` for the page shown, `locked` with a `hint` for what isn't available yet                                                                                                        |
+| `Navbar`, `Avatar`, `UserMenu` | the top bar, the player's medallion, and the account menu behind it                                                                                                                                           |
 
 ### Ornament
 
@@ -152,15 +153,16 @@ Reuse before building. What exists, and when to use it:
 
 ### Do and don't
 
-| Do                                                                                         | Don't                                                                                  |
-| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| use native elements (`button`, `a`, `input`, `fieldset`) and Radix for anything composite  | rebuild a checkbox or a menu out of `div`s                                             |
-| draw a clipped shape on `::before`/`::after` and keep the element unclipped (see `Button`) | put `clip-path` on a focusable element: it clips the focus outline                     |
-| show a state with shape or text as well as colour (a radio's dot, "unlocks later")         | rely on colour alone, or dim text with opacity until it fails contrast                 |
-| compute contrast by hand where axe can't (text over a pseudo-element or a gradient)        | take axe's "incomplete" as a pass                                                      |
-| take the caller's `className` last through `cn()`                                          | join class strings by hand, so an override ends up next to the class it should replace |
-| let the layout set a component's width                                                     | give a component a fixed width                                                         |
-| write comments that explain a technique or a constraint                                    | write comments that describe what the component looks like                             |
+| Do                                                                                                          | Don't                                                                                         |
+| ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| use native elements (`button`, `a`, `input`, `fieldset`) and Radix for anything composite                   | rebuild a checkbox or a menu out of `div`s                                                    |
+| set text through `Typography`, choosing the heading level by the page outline and the variant by the design | write `<h1 className="font-heading text-h2 …">` by hand, or pick a heading level for its size |
+| draw a clipped shape on `::before`/`::after` and keep the element unclipped (see `Button`)                  | put `clip-path` on a focusable element: it clips the focus outline                            |
+| show a state with shape or text as well as colour (a radio's dot, "unlocks later")                          | rely on colour alone, or dim text with opacity until it fails contrast                        |
+| compute contrast by hand where axe can't (text over a pseudo-element or a gradient)                         | take axe's "incomplete" as a pass                                                             |
+| take the caller's `className` last through `cn()`                                                           | join class strings by hand, so an override ends up next to the class it should replace        |
+| let the layout set a component's width                                                                      | give a component a fixed width                                                                |
+| write comments that explain a technique or a constraint                                                     | write comments that describe what the component looks like                                    |
 
 ### Checklist for a new component
 

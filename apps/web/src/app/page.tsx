@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { Button } from '@ashen-contracts/ui';
+import { Button, Typography } from '@ashen-contracts/ui';
 import { AppPaths } from '@/routes/routes';
 import { Embers } from './_components/embers.component';
 import logo from '../../public/brand/logo-start.jpg';
@@ -21,9 +21,9 @@ export default async function Home() {
           className="h-auto w-full mask-[radial-gradient(closest-side,#000_55%,transparent_100%)] motion-safe:animate-breathe"
         />
       </h1>
-      <p className="relative -mt-2.5 max-w-[34em] text-center text-body text-ink italic [text-shadow:0_2px_6px_#000]">
+      <Typography className="relative -mt-2.5 max-w-[34em] text-center italic [text-shadow:0_2px_6px_#000]">
         {t('tagline')}
-      </p>
+      </Typography>
       <div className="relative mt-8 flex flex-wrap justify-center gap-4">
         <Button asChild>
           <Link href={AppPaths.register}>{t('start')}</Link>

@@ -9,6 +9,12 @@ export { NavItem, type NavItemProps } from './navItem/navItem.component';
 export { Orb, type OrbProps } from './orb/orb.component';
 export { Panel, type PanelProps } from './panel/panel.component';
 export {
+  Typography,
+  type TypographyProps,
+  type TypographyTag,
+  type TypographyVariant,
+} from './typography/typography.component';
+export {
   UserMenu,
   type UserMenuProps,
   type UserMenuItem,

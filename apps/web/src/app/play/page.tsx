@@ -1,12 +1,17 @@
 import { getTranslations } from 'next-intl/server';
+import { Typography } from '@ashen-contracts/ui';
 
 export default async function PlayPage() {
   const t = await getTranslations('play');
 
   return (
     <main className="px-4 py-8">
-      <h1 className="text-h2 font-heading text-ink">{t('title')}</h1>
-      <p className="mt-1 text-small text-ink-muted">{t('body')}</p>
+      <Typography variant="h2" as="h1">
+        {t('title')}
+      </Typography>
+      <Typography variant="small" tone="muted" className="mt-1">
+        {t('body')}
+      </Typography>
     </main>
   );
 }
