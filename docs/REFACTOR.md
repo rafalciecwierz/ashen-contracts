@@ -766,6 +766,16 @@ Found on the way, not changed: the guard accepts only `Bearer` with that exact c
 
 **Done when:** `apps/api/tsconfig.json` has full `strict` with no exceptions, and `pnpm typecheck` passes.
 
+### API-15 — Move the auth integration tests to the real test database
+
+**Status:** ⬜ TODO
+
+**Problem:** Since `docs/DECISIONS.md` #027, character creation's integration tests run against a real `ashen_contracts_test` database, while the auth suites (`auth`, `authThrottling`, `emailNormalization`, `errorContract`) still replace `PrismaService` with `test/fakePrisma.ts`. Two styles side by side, and the fake checks its own copy of the unique email index rather than the schema's.
+
+**Fix:** Switch the auth suites to the real database and the shared cleanup from #027, and delete `test/fakePrisma.ts`. The `errorContract` test that makes Prisma fail (a 500 that doesn't leak the error) keeps a stub for that one call.
+
+**Done when:** no integration test imports `fakePrisma.ts`, and `pnpm --filter api test:integration` passes.
+
 ## SHARED — `packages/shared`
 
 ### SHARED-01 — Single source of truth for validation rules

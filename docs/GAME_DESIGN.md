@@ -12,10 +12,9 @@ A narrative-driven, text-heavy idle RPG. The prose carries as much weight as the
 
 The player starts as someone whose past is deliberately unclear — not a blank slate, but a mystery even to themselves. Early gameplay hints that they are more capable than they first appear; who they _become_ is shaped by the player's choices over time rather than told upfront.
 
-**Character creation (short, at game start):**
+**Character creation — the awakening (short, at game start):** a brief story in which the player wakes with no memory of who they are. Along the way they pick a race, choose a name, and make a few decisions; each decision hands out one of the starting stat points, so how the character first reacts to danger shapes their build. Rules and API: `docs/features/02-character-creation.md`.
 
-- Choose a race/origin (flavor + minor stat bias)
-- Choose a small number of starting traits/personality leanings (flavor text + minor effect — not a full skill tree at this stage)
+**Races:** human, elf, dwarf to start, more added over time. In v0.1 a race is flavor only. The goal is for each race to play noticeably differently, through race attributes added gradually (e.g. a dwarf's hard skin reduces damage taken by 5%, a troll regenerates 1% of its health each round; `docs/ROADMAP.md` v0.3).
 
 **Opening quest — "First Blood":** the player arrives in an unfamiliar land and stumbles into a low-stakes bandit encounter. Its real purpose is narrative: it reveals to the player (and to the character) that they're not the laypeople they might have assumed — a first hint of the mystery, not an explanation of it.
 
@@ -91,9 +90,12 @@ Some interactive outcomes require a check rather than a pure die roll — e.g. a
 
 - **Energy** — the base time-gated resource, spent on adventures (see `docs/features/03-energy-resource.md`)
 - **Experience → Levels** — gained from adventures, quests, and events
-- **Stats** — a small set (e.g. Might, Wits, Resolve) that: (a) unlock through leveling and training, and (b) determine outcomes of stat-based skill checks in narrative events
+- **Stats** — a small, growing set that: (a) rises through the awakening, leveling and training, and (b) determines combat and the outcomes of stat-based skill checks in narrative events. Every stat starts at 1. The first three, settled in v0.1:
+  - **Strength** — damage dealt
+  - **Constitution** — health
+  - **Dexterity** — critical hit chance
 
-Exact stat list and formulas: to be finalized when we scope v0.2 — deliberately left open here so we don't over-design before building the base loop.
+  The effects arrive with the first combat; until then the stats are stored and shown. A new stat is added together with the code that gives it an effect. Exact formulas: decided when combat and skill checks are scoped (v0.3).
 
 ## Deliberately out of scope for v1.0 (stretch goals — revisit later)
 

@@ -26,8 +26,8 @@ The skeleton: something real, deployed, and playable, even if rough.
 - [x] JWT Guard protecting authenticated endpoints (global, opt-out via `@Public()`)
 - [x] Navbar on `/play` (logo, user menu with logout)
 - [ ] Navbar on public pages (logo, login/register links)
-- [ ] Game layout (`docs/GAME_DESIGN.md` "Screen layout"): top bar with logo, character name, energy and the avatar menu (settings, log out); left column with game navigation; right column with the character's avatar, origin, traits and starting stats (from `docs/features/02-character-creation.md`); center column driven by the URL. The level joins in v0.3
-- [ ] Short character creation flow (race/origin choice, starting traits)
+- [ ] Game layout (`docs/GAME_DESIGN.md` "Screen layout"): top bar with logo, character name, energy and the avatar menu (settings, log out); left column with game navigation; right column with the character's avatar, race and stats (from `docs/features/02-character-creation.md`); center column driven by the URL. The level joins in v0.3
+- [ ] Character creation: the awakening story (race, name, decisions that hand out the starting stat points) (`docs/features/02-character-creation.md`)
 - [ ] Single starting location (the clearing)
 - [ ] Energy resource, server-authoritative time-based regeneration
 - [ ] Scripted opening quest ("First Blood" — bandit encounter)
@@ -49,7 +49,8 @@ The base loop: map → adventure → outcome → go again.
 
 - [ ] XP from adventures/quests, leveling
 - [ ] Level and XP in the top bar and the character column
-- [ ] Core stats (e.g. Might, Wits, Resolve)
+- [ ] Stats in play: effects of strength, constitution and dexterity (damage, health, critical chance)
+- [ ] Race attributes: what each race does in play, so every race feels different (e.g. a dwarf's hard skin, a troll's regeneration)
 - [ ] Interactive outcomes: an outcome that stops on a player choice before its effect
 - [ ] Stat-based skill checks in interactive outcomes
 - [ ] First item-gated alternate resolution (the "acorn & squirrel" pattern)
