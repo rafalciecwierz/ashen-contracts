@@ -92,10 +92,12 @@ Some interactive outcomes require a check rather than a pure die roll — e.g. a
 - **Experience → Levels** — gained from adventures, quests, and events
 - **Stats** — a small, growing set that: (a) rises through the awakening, leveling and training, and (b) determines combat and the outcomes of stat-based skill checks in narrative events. Every stat starts at 1. The first three, settled in v0.1:
   - **Strength** — damage dealt
-  - **Constitution** — health
+  - **Constitution** — maximum health
   - **Dexterity** — critical hit chance
 
   The effects arrive with the first combat; until then the stats are stored and shown. A new stat is added together with the code that gives it an effect. Exact formulas: decided when combat and skill checks are scoped (v0.3).
+
+- **Health** — maximum health is derived from constitution and level (calculated server-side, never stored), so it follows them when they change. Current health is stored: combat and other in-game effects lower or restore it. It is a resource like energy, not a stat, and arrives with the first thing that changes it (combat).
 
 ## Deliberately out of scope for v1.0 (stretch goals — revisit later)
 

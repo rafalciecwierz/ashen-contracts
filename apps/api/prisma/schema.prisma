@@ -19,6 +19,39 @@ model Player {
   email        String   @unique
   passwordHash String
   createdAt    DateTime @default(now())
+  character    Character?
 
   @@map("players")
+}
+
+// --- Characters (see docs/features/02-character-creation.md) ---
+
+// `race` is a key from RACE_KEYS in packages/shared, checked by the API
+// (docs/DECISIONS.md #026). Names are unique regardless of case through the
+// expression index characters_name_lower_key, which only the migration's SQL
+// can declare.
+model Character {
+  id        String          @id @default(uuid())
+  playerId  String          @unique
+  player    Player          @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  name      String
+  race      String
+  stats     CharacterStats?
+  createdAt DateTime        @default(now())
+
+  @@map("characters")
+}
+
+// Split from Character because stats change together (the awakening, training,
+// race attributes) and the list grows; identity and progression (name, race,
+// later level) stay on Character. One column per stat keeps them typed
+// (docs/features/02-character-creation.md "Data").
+model CharacterStats {
+  characterId  String    @id
+  character    Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  strength     Int
+  constitution Int
+  dexterity    Int
+
+  @@map("character_stats")
 }

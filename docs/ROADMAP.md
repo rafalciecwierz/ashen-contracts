@@ -50,6 +50,7 @@ The base loop: map → adventure → outcome → go again.
 - [ ] XP from adventures/quests, leveling
 - [ ] Level and XP in the top bar and the character column
 - [ ] Stats in play: effects of strength, constitution and dexterity (damage, health, critical chance)
+- [ ] Health: maximum derived from constitution and level, current health stored and changed by combat and other effects
 - [ ] Race attributes: what each race does in play, so every race feels different (e.g. a dwarf's hard skin, a troll's regeneration)
 - [ ] Interactive outcomes: an outcome that stops on a player choice before its effect
 - [ ] Stat-based skill checks in interactive outcomes

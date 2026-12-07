@@ -17,6 +17,8 @@ export const API_ERROR_CODES = [
   'UNAUTHORIZED',
   'SESSION_EXPIRED',
   'TOO_MANY_REQUESTS',
+  // Characters
+  'CHARACTER_NOT_FOUND',
   // Generic
   'VALIDATION_FAILED',
   'BAD_REQUEST',

@@ -5,6 +5,7 @@ import { validateEnv } from './config/env.schema';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { HealthModule } from './health/health.module';
+import { CharactersModule } from './characters/characters.module';
 import { ApiExceptionFilter } from './common/errors/apiException.filter';
 import { validationException } from './common/errors/validationException';
 
@@ -14,6 +15,7 @@ import { validationException } from './common/errors/validationException';
     PrismaModule,
     AuthModule,
     HealthModule,
+    CharactersModule,
   ],
   providers: [
     // Registered here, not with app.useGlobalPipes()/useGlobalFilters() in

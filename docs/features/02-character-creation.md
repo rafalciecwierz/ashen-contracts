@@ -29,13 +29,16 @@ Character (table "characters")
   playerId: uuid, unique (FK → Player, one character per player)
   name: string, unique index on lower(name)
   race: string (one of RACE_KEYS, checked by the API)
+  createdAt: timestamp
+
+CharacterStats (table "character_stats"), 1:1 with Character
+  characterId: uuid (primary key, FK → Character)
   strength: int
   constitution: int
   dexterity: int
-  createdAt: timestamp
 ```
 
-Stats are columns, not rows of a key-value table: a new stat always comes with code that gives it an effect, so it is added with a migration (a column with a default) and a key in `STAT_KEYS`, and every stat stays typed.
+Stats have their own table: they change together (the awakening, later training and race attributes) and their list grows, while identity and progression (name, race, later level and XP) stay on `Character`. The character and its stats row are created in one transaction (a nested `create`). Inside the table, stats are columns, not rows of a key-value table: a new stat always comes with code that gives it an effect, so it is added with a migration (a column with a default) and a key in `STAT_KEYS`, and every stat stays typed.
 
 No location yet: the starting location, and the row that unlocks it for a new character, arrive with `docs/features/04-starting-location.md`.
 
@@ -86,7 +89,7 @@ New error codes in `API_ERROR_CODES`: `CHARACTER_NOT_FOUND`, `CHARACTER_ALREADY_
 - Unit (`apps/api`): `calculateStartingStats` adds the base to each stat's points.
 - Integration (`apps/api`, against a real Postgres, `docs/DECISIONS.md` #027):
   - `GET /characters/me` before creation → 404 `CHARACTER_NOT_FOUND`; after → the character;
-  - full creation → 201 with the computed stats, and the row in the database;
+  - full creation → 201 with the computed stats, and the same character from `GET /characters/me`;
   - a second character for the same player → 409 `CHARACTER_ALREADY_EXISTS`;
   - a name another player took, in another case → 409 `CHARACTER_NAME_TAKEN`;
   - invalid race, invalid points, an extra field → 400 `VALIDATION_FAILED` and no row;
@@ -95,4 +98,4 @@ New error codes in `API_ERROR_CODES`: `CHARACTER_NOT_FOUND`, `CHARACTER_ALREADY_
 
 ## Deviations from spec
 
-None yet. The decisions of 2026-12-04 replaced the first sketch (race/origin and traits, an options endpoint, a starting location) before any code; that sketch is in git history. List here every place where the code ends up differing from this version, and why.
+- Stats moved from columns on `characters` to their own 1:1 table, `character_stats` (decided 2026-12-07 while building the API slice): the `Character` model was about to collect unrelated fields (stats now, energy, level and location later). The API response is unchanged.
