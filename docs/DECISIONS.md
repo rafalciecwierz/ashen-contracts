@@ -429,3 +429,35 @@ Alternatives considered:
 - Keep Tailwind's default scale names and change their values (`--text-sm: 1rem`). Rejected: `text-sm` meaning 16 px is a trap for anyone who knows Tailwind; semantic names (`text-small`, `text-body`, `text-h1`) say what they are for. The cost is the tailwind-merge configuration in `cn()`.
 
 Consequences: a new token is one line in `theme.css`, plus one entry in `cn()` if it is a type size or a shadow; a removed or misspelt token makes its utility disappear, which the story tests' axe contrast checks and a visual review catch, but the build does not. Every component and page moved off the old tokens and the default scales in the same change (REFACTOR.md DS-03). Fonts are loaded by each consumer under its own family name (next/font variables in `apps/web/src/app/globals.css`, Fontsource in `.storybook/preview.css`), as before.
+
+## 026. Game rules live in code (`packages/shared`), game content lives in the database
+
+Date: 04.12.2026
+
+Context: character creation is the first feature with game dictionaries: the races (`human`, `elf`, `dwarf`) and the stats (`strength`, `constitution`, `dexterity`). The first spec draft left it open whether such lists are seeded rows or a config file. Both the API (validation) and the web app (one translation per race and stat) need the keys. A race or a stat never works as data alone: a dwarf's damage reduction or a stat's effect on damage is code, so a new entry always ships with a deployment. Locations (feature 04), by contrast, are unlocked per character and will be many, with text that grows over time.
+
+Decision: a list that defines how the game works (races, stats, the number of starting stat points) is an `as const` array or constant in `packages/shared` (`RACE_KEYS`, `STAT_KEYS`, `STARTING_STAT_POINTS`). The API validates against it with Zod (`z.enum(RACE_KEYS)`), the web app types its translation keys with it, and a row stores the key as a plain string. Names and descriptions are the web app's messages, keyed by the same strings. Content that players unlock or collect, and that grows without new rules (locations, outcomes, items), is stored in the database.
+
+Alternatives considered:
+
+- Dictionary tables (`Race`, `Stat`) with foreign keys, filled by a seed or a data migration. Rejected: a foreign key guards a list that only changes with code anyway, every environment needs the rows, and the web app would fetch at runtime what it already needs at build time for its translations.
+- A Prisma `enum`. Rejected: the list would be written twice (Prisma schema and `packages/shared`), and adding a race would need a migration besides the code.
+- An options endpoint (`GET /races`). Rejected for now: it would return only the keys the web app already imports. It comes back when a race carries something only the server knows.
+
+Consequences: one source of truth per rule, typed on both sides; adding a race is a key in `RACE_KEYS`, its messages, and its effects in code. The database doesn't check that `race` is a known key: the API, the only writer, does. A key removed from the list while rows still use it needs a data migration, decided when it happens. Spec: `docs/features/02-character-creation.md`.
+
+## 027. API integration tests for game features run against a real PostgreSQL
+
+Date: 04.12.2026
+
+Context: the API integration tests boot `AppModule` and replace `PrismaService` with an in-memory fake (`test/fakePrisma.ts`) that implements the few calls auth makes; only `GET /health` touches Postgres. Character creation's main rules are enforced by the database: one character per player (unique `playerId`), unique names regardless of case (a unique index on `lower(name)`), and the `P2002` error that decides concurrent requests. A fake would have to reimplement those indexes, and a test would then check the fake, not the schema. The suites already need Postgres running (`docker compose up -d` locally, a service container in CI), and `docs/REFACTOR.md` GAME-05 asks for real-database tests.
+
+Decision: integration tests for character creation, and for game features after it, use the real `PrismaService` against a dedicated `ashen_contracts_test` database on the same server. The integration Vitest config points `DATABASE_URL` at it, a global setup applies the migrations (`prisma migrate deploy`, which creates the database when it is missing), and the tables are emptied between tests. The integration suites run one file at a time, so they never share rows. The existing auth tests keep the fake for now; moving them is `docs/REFACTOR.md` API-15.
+
+Alternatives considered:
+
+- Extending `fakePrisma.ts`. Rejected: it would grow a second, unverified copy of the schema's constraints.
+- Testcontainers (a fresh Postgres per run). Rejected: the compose and CI Postgres is already there, and a container per run adds startup time and Docker-in-CI setup for no extra isolation this project needs.
+- A transaction rolled back after each test. Rejected: the code under test opens its own connections from the pool, so it doesn't see the test's transaction, and concurrency tests need real commits.
+
+Consequences: the tests check the real schema, migrations and constraint names, and a migration that breaks them fails in CI. They are slower than the fake and need Postgres. Two test styles live side by side until API-15.

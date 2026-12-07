@@ -35,7 +35,7 @@ Purpose: a portfolio project to demonstrate full-stack engineering (frontend-fir
 - **Server/client split (apps/web):** `src/http/server/` holds what must never reach the browser (secrets, the session cookie, backend paths, `getCurrentUser`, `postToApi`); each file there starts with `import 'server-only'`, so importing it from a `'use client'` component fails the build. Import it through its barrel (`@/http/server`); files inside the folder import each other by relative path, not through its `index.ts`. Client components never import it: they call Server Actions.
 - **Design tokens:** style only with the tokens in `packages/ui/src/styles/theme.css` (`bg-surface`, `text-ink`, `text-small`, `shadow-panel`; `docs/DECISIONS.md` #025). Tailwind's default colours, type sizes, radii and shadows are cleared, so `text-sm` or `bg-zinc-900` generate nothing. A new token goes into `theme.css`, and a new type size or shadow name also into `cn()` (`packages/ui/src/utils/cn.ts`).
 - **File naming (apps/web, packages/ui):** camelCase file names. Suffix by role: `.component.tsx` (React components), `.schema.ts` (Zod schemas), `.types.ts` (type declarations), `.actions.ts` (Server Actions). Non-component modules are plain camelCase (`getCurrentUser.ts`, `routeHelpers.ts`). Stories: `.stories.tsx` next to the component. Web tests: `.spec.ts`/`.spec.tsx` next to the file, shared test helpers in `apps/web/test/` (e.g. `renderWithIntl`, `formData`).
-- **File naming (apps/api):** camelCase plus the Nest role suffix: `.module.ts`, `.controller.ts`, `.service.ts`, `.dto.ts`, `.guard.ts`, `.decorator.ts`, `.filter.ts`; unit tests `.spec.ts` next to the file, integration tests `test/*.integration-spec.ts`.
+- **File naming (apps/api):** camelCase plus the Nest role suffix: `.module.ts`, `.controller.ts`, `.service.ts`, `.dto.ts`, `.guard.ts`, `.decorator.ts`, `.filter.ts`, `.types.ts` (types internal to a module, e.g. Prisma payload types; types the web app also uses go to `packages/shared`), `.utils.ts` (a module's pure helper functions: calculations, mapping rows to responses); unit tests `.spec.ts` next to the file, integration tests `test/*.integration-spec.ts`.
 - **Keep docs in sync:** when a change alters architecture or conventions, update the relevant `docs/` file (feature spec, ADR in `DECISIONS.md`, `ARCHITECTURE.md`, this file) in the same commit. AI agents trust this file more than the code, so drift here produces wrong code.
 
 ## Commit messages
@@ -79,5 +79,5 @@ PRs are squash-merged, so the PR title becomes the commit header on `main` (GitH
 ## Current status (keep this updated)
 
 - Current version in progress: v0.1
-- Last completed: auth (register, login, logout, `GET /auth/me`, global JWT guard, BFF with httpOnly cookie); refactor backlog sections CRIT and REPO (`docs/REFACTOR.md`)
-- Next step: rest of the refactor backlog (AI, DOC, API, WEB, UI), then v0.1 character creation (`docs/features/02-character-creation.md`)
+- Last completed: auth; refactor backlog; design system; character creation API (`POST /characters`, `GET /characters/me`)
+- Next step: character creation web slice, the `/awakening` story (`docs/features/02-character-creation.md`), then the game layout

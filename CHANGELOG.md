@@ -22,6 +22,8 @@ Each entry should be short — a git-log summary, not a design doc. Detailed rea
 - BFF pattern: Next.js Route Handlers (`apps/web/src/app/api/auth/**`, exposed to the browser as `InternalApiRoutes`) proxy auth requests to `apps/api` server-side; the JWT is set as an `httpOnly` cookie by Next.js itself and never reaches client-side JavaScript (see `docs/DECISIONS.md` #005)
 - JWT Guard applied globally, opt-out via `@Public()` decorator
 - Rate limiting on login and register (`@nestjs/throttler`): per player IP, and per email for login. The BFF forwards the player's IP with a shared `BFF_SECRET`, so players behind the BFF don't share one limit (see `docs/DECISIONS.md` #017)
+- Character API: `POST /characters` creates the player's one character (unique name regardless of case, a race from `RACE_KEYS`, 3 starting stat points on top of a base of 1) and `GET /characters/me` returns it; rules and constants shared through `packages/shared` (see `docs/features/02-character-creation.md`, `docs/DECISIONS.md` #026)
+- API integration tests for game features run against a real `ashen_contracts_test` database, migrated before the run (see `docs/DECISIONS.md` #027)
 
 ### Changed
 
