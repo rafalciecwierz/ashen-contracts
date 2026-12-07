@@ -1,6 +1,11 @@
-import { Controller, Get } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
 import { ApiBearerAuth } from '@nestjs/swagger';
-import type { CharacterResponse, JwtPayload } from '@ashen-contracts/shared';
+import {
+  createCharacterSchema,
+  type CharacterResponse,
+  type CreateCharacterInput,
+  type JwtPayload,
+} from '@ashen-contracts/shared';
 import { CurrentUser } from '../auth/decorators';
 import { CharactersService } from './characters.service';
 
@@ -12,5 +17,13 @@ export class CharactersController {
   @Get('me')
   findMine(@CurrentUser() user: JwtPayload): Promise<CharacterResponse> {
     return this.charactersService.findMine(user.sub);
+  }
+
+  @Post()
+  create(
+    @CurrentUser() user: JwtPayload,
+    @Body({ schema: createCharacterSchema }) dto: CreateCharacterInput,
+  ): Promise<CharacterResponse> {
+    return this.charactersService.create(user.sub, dto);
   }
 }

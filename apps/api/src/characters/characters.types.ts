@@ -1,6 +1,8 @@
+import type { StatKey } from '@ashen-contracts/shared';
 import type { Prisma } from '../generated/prisma/client';
 
-/** A character row loaded with its stats row (`include: { stats: true }`). */
 export type CharacterWithStats = Prisma.CharacterGetPayload<{
   include: { stats: true };
 }>;
+
+export type CharacterStatValues = Record<StatKey, number>;

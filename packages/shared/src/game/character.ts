@@ -12,3 +12,13 @@ export type RaceKey = (typeof RACE_KEYS)[number];
 /** The character's stats; each is a column of the `characters` table. */
 export const STAT_KEYS = ['strength', 'constitution', 'dexterity'] as const;
 export type StatKey = (typeof STAT_KEYS)[number];
+
+/** Value of every stat before any points are added. */
+export const BASE_STAT_VALUE = 1;
+
+/** Points the player distributes among the stats at creation (the awakening). */
+export const STARTING_STAT_POINTS = 3;
+
+/** Bounds of a character's name, counted after trimming. */
+export const CHARACTER_NAME_MIN_LENGTH = 3;
+export const CHARACTER_NAME_MAX_LENGTH = 20;

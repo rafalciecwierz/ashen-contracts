@@ -3,7 +3,6 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     include: ['test/**/*.integration-spec.ts'],
-    // Applies the migrations to the test database before any file runs.
     globalSetup: ['test/globalSetup.ts'],
     // Files share one database and empty its tables between tests
     // (docs/DECISIONS.md #027), so two files must never run at once.
