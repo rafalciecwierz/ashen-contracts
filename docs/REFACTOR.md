@@ -776,6 +776,16 @@ Found on the way, not changed: the guard accepts only `Bearer` with that exact c
 
 **Done when:** no integration test imports `fakePrisma.ts`, and `pnpm --filter api test:integration` passes.
 
+### API-16 — Find the intermittent API integration test failures
+
+**Status:** ⬜ TODO
+
+**Problem:** While building the character API (2026-12-07), `pnpm --filter api test:integration` failed twice in about 20 runs, each time one auth test: "ignores X-Client-IP with a wrong BFF secret" (`authThrottling`) and "rejects unknown fields" (`auth`). Both failures came in the first run after other heavy work; ten runs in a row, and a run with the Vitest cache cleared, all passed. The error message wasn't captured. The same week the suites started running one file at a time against a shared test database (#027), so that change is a suspect, though neither failing test touches the database.
+
+**Fix:** Reproduce it (e.g. loop the suite under CPU load and keep the output of a failing run), find the cause with the `diagnosing-bugs` skill, and fix it rather than adding retries.
+
+**Done when:** the cause is known and fixed, and 50 runs in a row pass.
+
 ## SHARED — `packages/shared`
 
 ### SHARED-01 — Single source of truth for validation rules

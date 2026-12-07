@@ -79,5 +79,5 @@ PRs are squash-merged, so the PR title becomes the commit header on `main` (GitH
 ## Current status (keep this updated)
 
 - Current version in progress: v0.1
-- Last completed: auth (register, login, logout, `GET /auth/me`, global JWT guard, BFF with httpOnly cookie); refactor backlog sections CRIT and REPO (`docs/REFACTOR.md`)
-- Next step: rest of the refactor backlog (AI, DOC, API, WEB, UI), then v0.1 character creation (`docs/features/02-character-creation.md`)
+- Last completed: auth; refactor backlog; design system; character creation API (`POST /characters`, `GET /characters/me`)
+- Next step: character creation web slice, the `/awakening` story (`docs/features/02-character-creation.md`), then the game layout
